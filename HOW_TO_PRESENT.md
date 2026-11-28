@@ -7,7 +7,7 @@ Read this like a story. You don't need to memorize code — just explain what ea
 ## 1. Start with the problem (30 seconds)
 > "Companies get a lot of customer support queries. My project is a Client Query Management System.
 > Clients can submit their queries, and the support team can track and close them in one place.
-> It is built with Python, MySQL, and Streamlit."
+> It is built with Python, SQLite, and Streamlit."
 
 ---
 
@@ -32,13 +32,13 @@ Read this like a story. You don't need to memorize code — just explain what ea
 
 ## 3. Explain the data (20 seconds)
 > "I used a dataset of 5,200 sample queries. It has the email, mobile, heading, description,
-> status, created time, and closed time. I cleaned it and loaded it into a MySQL table."
+> status, created time, and closed time. I cleaned it and loaded it into a SQLite table."
 
 ---
 
 ## 4. Explain the tech simply
 - **Python** → the logic of the app.
-- **MySQL** → where all data is stored (I used `mysql-connector-python`, no SQLAlchemy).
+- **SQLite** → where all data is stored (a SQL database built into Python, using the `sqlite3` module, no SQLAlchemy).
 - **Streamlit** → turns my Python into a website with forms, tables, and charts.
 - **Pandas** → reads the CSV and helps show tables and charts.
 
@@ -69,6 +69,15 @@ Read this like a story. You don't need to memorize code — just explain what ea
 
 **Q: Why Streamlit?**
 > "It lets me build a web app using only Python, which is perfect since I'm focusing on data skills."
+
+**Q: Why SQLite instead of MySQL?**
+> "The project allows any SQL database. I used SQLite because it is built into Python and needs no
+> separate server, username, or password — it is a single file. The SQL commands (CREATE, INSERT,
+> SELECT, UPDATE) are the same, so the concepts are identical to MySQL, just easier to run and share."
+
+**Q: Is SQLite a real database?**
+> "Yes. It is a full SQL database used in many real apps (like phones and browsers). The difference
+> is it stores everything in one file instead of running as a separate server."
 
 ---
 

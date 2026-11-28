@@ -12,3 +12,6 @@ env/
 
 # The original Excel file (we use the CSV instead)
 *.xlsx
+
+# The SQLite database file (created when you run setup_database.py)
+*.db

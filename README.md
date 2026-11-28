@@ -1,6 +1,6 @@
 # Client Query Management System
 
-A simple web application where **clients submit support queries** and a **support team tracks, filters, and closes** them. Built with Python, MySQL, and Streamlit.
+A simple web application where **clients submit support queries** and a **support team tracks, filters, and closes** them. Built with Python, SQLite, and Streamlit.
 
 ---
 
@@ -17,9 +17,11 @@ A simple web application where **clients submit support queries** and a **suppor
 | Tool | Why |
 |------|-----|
 | **Python** | Main programming language |
-| **MySQL** | Database that stores users and queries (`mysql-connector-python`, no SQLAlchemy) |
+| **SQLite** | Database that stores users and queries (built into Python, uses the `sqlite3` module, no SQLAlchemy) |
 | **Streamlit** | Builds the web pages (login, client form, support dashboard) |
 | **Pandas** | Reads the CSV data and shows tables/charts |
+
+> **Note:** The project brief mentions MySQL, but it also allows any SQL database ("SQLite, MySQL, etc."). This project uses **SQLite** because it needs no server, no username, and no password — it is a single file, which makes the project very easy to run anywhere.
 
 ---
 
@@ -27,9 +29,9 @@ A simple web application where **clients submit support queries** and a **suppor
 
 | File | What it does |
 |------|--------------|
-| `config.py` | One place for your MySQL settings (host, user, password) |
+| `config.py` | The name of the SQLite database file |
 | `database.py` | All the functions that talk to the database |
-| `setup_database.py` | Run once: creates the database, tables, loads data, makes demo logins |
+| `setup_database.py` | Run once: creates the tables, loads the data, makes demo logins |
 | `app.py` | The main Streamlit web app (login, client page, support dashboard) |
 | `synthetic_client_queries.csv` | The dataset (5,200 sample queries) |
 | `requirements.txt` | The Python libraries this project needs |
@@ -38,33 +40,25 @@ A simple web application where **clients submit support queries** and a **suppor
 
 ## How to run it (step by step)
 
-### Step 1 — Install MySQL
-Install **MySQL Community Server** and remember the password you set for the `root` user.
-(Download: https://dev.mysql.com/downloads/)
-
-### Step 2 — Install the Python libraries
+### Step 1 — Install the Python libraries
 Open a terminal in this project folder and run:
 ```
 pip install -r requirements.txt
 ```
 
-### Step 3 — Add your MySQL password
-Open `config.py` and change this line to your own MySQL password:
-```python
-DB_PASSWORD = "root"
-```
-
-### Step 4 — Set up the database (run once)
+### Step 2 — Set up the database (run once)
 ```
 python setup_database.py
 ```
-This creates the database, the tables, loads the CSV, and prints two demo logins.
+This creates the database file, the tables, loads the CSV, and prints two demo logins.
 
-### Step 5 — Start the web app
+### Step 3 — Start the web app
 ```
 streamlit run app.py
 ```
 Your browser opens automatically. Done!
+
+That's it — no database server to install, no password to set.
 
 ---
 
@@ -91,14 +85,14 @@ You can also create your own accounts on the **Register** tab.
 **queries**
 | Column | Type |
 |--------|------|
-| query_id | INT (auto number) |
-| mail_id | VARCHAR |
-| mobile_number | VARCHAR |
-| query_heading | VARCHAR (also used as the category) |
+| query_id | INTEGER (auto number) |
+| mail_id | TEXT |
+| mobile_number | TEXT |
+| query_heading | TEXT (also used as the category) |
 | query_description | TEXT |
-| status | VARCHAR (Open / Closed) |
-| query_created_time | DATETIME |
-| query_closed_time | DATETIME (empty until closed) |
+| status | TEXT (Open / Closed) |
+| query_created_time | TEXT (date and time) |
+| query_closed_time | TEXT (empty until closed) |
 
 ---
 

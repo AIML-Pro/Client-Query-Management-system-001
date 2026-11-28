@@ -1,10 +1,8 @@
 # config.py
 # -----------------------------------------------------------
-# This file keeps all the MySQL database settings in ONE place.
-# If your MySQL password is different, you only change it HERE.
+# This project uses SQLite. SQLite is just a SINGLE FILE on your
+# computer - there is NO server, NO username, and NO password.
+# This one setting is the name of that database file.
 # -----------------------------------------------------------
 
-DB_HOST = "localhost"      # Where MySQL is running (your own computer)
-DB_USER = "root"           # Default MySQL username
-DB_PASSWORD = "root"       # <-- CHANGE THIS to your own MySQL password
-DB_NAME = "client_query_db"  # The database this project will create and use
+DB_FILE = "client_query.db"  # the SQLite database file (created automatically)
