@@ -1,0 +1,14 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environment folders
+venv/
+env/
+.venv/
+
+# Mac system files
+.DS_Store
+
+# The original Excel file (we use the CSV instead)
+*.xlsx
