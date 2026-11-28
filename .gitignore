@@ -15,3 +15,7 @@ env/
 
 # The SQLite database file (created when you run setup_database.py)
 *.db
+
+# My private presentation notes (kept on my computer, not on GitHub)
+HOW_TO_PRESENT.md
+HOW_TO_PRESENT_2_EVALUATION_PLAN.md
